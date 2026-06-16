@@ -31,6 +31,20 @@ class Usuario(Base):
 class ItemPedido(Base):
     __tablename__ = "itens_pedido"
 
+    id = Column("id_item", Integer, primary_key=True, autoincrement=True)
+    quantidade = Column("qtd_itens", Integer)
+    sabor = Column("ds_sabor", String)
+    tamanho = Column("ds_tamanho", String)
+    preco_unitario = Column("vl_unitario", Float)
+    pedido = Column("id_pedido", ForeignKey("pedidos.id_pedido"))
+
+    def __init__(self, quantidade, sabor, tamanho, preco_unitario, pedido):
+        self.quantidade = quantidade
+        self.sabor = sabor 
+        self.tamanho = tamanho
+        self.preco_unitario = preco_unitario 
+        self.pedido = pedido
+
 # Pedido
 class Pedido(Base):
     __tablename__ = "pedidos"
@@ -44,6 +58,5 @@ class Pedido(Base):
         self.usuario = usuario
         self.status = status
         self.preco = preco
-
 
 # Executa a criação dos metadados do seu banco (cria efetivamente o banco de dados)
